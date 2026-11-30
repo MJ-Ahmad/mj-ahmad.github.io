@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UQNS · কোরআন পড়ুন (Sarayan) — টাস্ক পেজ</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<style>
+  :root { --bg:#000; --surface:#141414; --text:#F5F5F5; --muted:#a9a9a9; --gold:#DDB441; --line:#2a2a2a; --ok:#5cc2ad; }
+  @media (prefers-color-scheme: light) { :root { --bg:#faf7ef; --surface:#fff; --text:#1b1b1b; --muted:#666; --line:#e3dcc8; --ok:#0f6b5c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 Inter,"Noto Sans Bengali",system-ui,sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; max-width:900px; margin:0 auto; }
+  .row img { width:32px; height:32px; }
+  h1 { font-size:17px; margin:0; flex:1; }
+  a { color:var(--gold); }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; max-width:900px; margin:8px auto 0; }
+  .bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .25s; }
+  .meta { max-width:900px; margin:4px auto 0; color:var(--muted); font-size:13px; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  .note { background:var(--surface); border:1px solid var(--line); border-inline-start:3px solid var(--gold); border-radius:8px; padding:10px 14px; margin:0 0 16px; }
+  details { background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:0 0 12px; }
+  summary { cursor:pointer; padding:12px 14px; font-weight:650; display:flex; gap:10px; align-items:center; }
+  summary .cnt { margin-inline-start:auto; color:var(--muted); font-weight:400; font-size:13px; }
+  ul { list-style:none; margin:0; padding:0 14px 8px; }
+  li { display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
+  li input { margin-top:5px; accent-color:var(--gold); width:18px; height:18px; flex:none; }
+  li .id { color:var(--gold); font-variant-numeric:tabular-nums; min-width:34px; font-weight:600; }
+  li.done .t { text-decoration:line-through; color:var(--muted); }
+  .t small { display:block; color:var(--muted); font-size:12.5px; }
+  .tag { font-size:11px; border:1px solid var(--line); border-radius:99px; padding:0 7px; margin-inline-start:6px; color:var(--muted); }
+  .tag.warn { color:#ff9f6e; border-color:#ff9f6e; }
+  button.reset { background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:4px 10px; cursor:pointer; }
+  code { background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <img src="assets/logo/logo-color.png" alt="UQNS">
+    <h1>কোরআন পড়ুন (Sarayan) · টাস্ক পেজ</h1>
+    <a href="./">হোম</a> <a href="sarayan/">রিডার</a>
+    <button class="reset" id="reset" type="button">রিসেট</button>
+  </div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <p class="note">পরের ধাপ চালু করতে বলুন: <code>ধাপ 1.1 করুন</code> (বা <code>ধাপ 2.1–2.3 একসাথে</code>)। প্রতিটি ধাপ ছোট রাখা হয়েছে, যাতে একবারে কাজ শেষ হয়। টিক চিহ্ন এই ব্রাউজারে সংরক্ষিত থাকে; আমি প্রতি ধাপ শেষে এই ফাইলের ডিফল্ট অবস্থাও হালনাগাদ করে দেব।</p>
+  <div id="list"></div>
+</main>
+<script>
+// done:true = সম্পন্ন (ডিফল্ট)। tag: "warn" = আগে আপনার কাছ থেকে কিছু দরকার।
+var PHASES = [
+ { n:0, t:"প্রাথমিক সেটআপ", items:[
+  ["0.1","sarayan প্রজেক্ট mjio-তে /sarayan/ ফোল্ডারে যুক্ত (শুধু দরকারি ফাইল, ১৭MB)",1],
+  ["0.2","হোমের সব “কোরআন পড়ুন” বাটন ও নেভ লিংক ডিফল্ট হিসেবে sarayan/-এ",1],
+  ["0.3","UQNS লোগো, ফেভিকন, apple-touch আইকন sarayan-এ",1],
+  ["0.4","UQNS টপ বার: লোগো + হোম লিংক + EN | BN | AR টগল (ভাষা uqns.lang কী শেয়ার করে)",1],
+  ["0.5","sw.js, manifest শর্টকাট, sitemap, bottom-nav আপডেট",1],
+  ["0.6","এই টাস্ক পেজ (tasks.html)",1]]},
+ { n:1, t:"UQNS ডিজাইন সামঞ্জস্য", items:[
+  ["1.1","ডার্ক/লাইট থিম টগল যুক্ত, uqns.theme কী শেয়ার"],
+  ["1.2","UQNS রং টোকেন (#DDB441, #000, #141414, #F5F5F5) sarayan CSS-এ প্রয়োগ"],
+  ["1.3","ফন্ট: UI-তে Inter / Noto Sans Bengali / Amiri; কুরআনের টেক্সট আগের ফন্টেই (অভিন্ন)"],
+  ["1.4","“সَرَيان / Sarayan” ব্র্যান্ডিং → UQNS কোরআন রিডার (title, meta, about মোডাল), মূল ক্রেডিট বহাল"],
+  ["1.5","রিপোর্ট মোডাল: মূল ফর্মটি কোথায় পাঠায় যাচাই করে সরানো বা UQNS-এ সংযুক্ত করা"],
+  ["1.6","ফুটার/মোডালে MJ Ahmad ক্রেডিট লিংক (অন্য প্রজেক্টের মতো)"]]},
+ { n:2, t:"EN | BN | AR ইন্টারফেস অনুবাদ", items:[
+  ["2.1","sarayan/assets/js/i18n.js তৈরি (UQNS-এর মতো একই কী, তিন ভাষায়) ও প্রয়োগ ইঞ্জিন"],
+  ["2.2","সাইডবার লেবেল: সূরা, জুয, পৃষ্ঠা, আয়াত, রিওয়ায়া, কারী"],
+  ["2.3","অডিও/প্লে কন্ট্রোল: গতি, পুনরাবৃত্তি, প্লে মোড, ফন্ট সাইজ, থিম"],
+  ["2.4","মোডাল: About, Warsh তথ্য, Report"],
+  ["2.5","সূরার নাম তিন ভাষায় (আরবি, ইংরেজি translit, বাংলা)"],
+  ["2.6","AR=RTL, EN/BN=LTR লেআউট ঠিক রাখা; কুরআন টেক্সট সবসময় RTL"],
+  ["2.7","html lang/dir, টাইটেল ও meta ভাষা অনুযায়ী"]]},
+ { n:3, t:"বাংলা · ইংরেজি · আরবি অনুবাদ", items:[
+  ["3.1","data/quran-translations (bn.bengali, en.yusufali, ar.muyassar, ar.jalalayn) লোড লেয়ার"],
+  ["3.2","প্রতি আয়াতের নিচে অনুবাদ, অন/অফ টগল (কুরআন টেক্সট অপরিবর্তিত)"],
+  ["3.3","ডিফল্ট অনুবাদ ভাষা অনুযায়ী; সাইডবারে অনুবাদ বাছাই"],
+  ["3.4","অনুবাদের ফন্ট সাইজ ও স্টাইল"],
+  ["3.5","ওয়ারশ রিওয়ায়াতে আয়াত গণনার পার্থক্য: অনুবাদ ম্যাপিং যাচাই","warn"],
+  ["3.6","১১৪ সূরার আয়াত-সংখ্যা মিলানোর স্বয়ংক্রিয় যাচাই"]]},
+ { n:4, t:"পৃষ্ঠা বাই পৃষ্ঠা: Madina 1405 · 1441 · IndoPak", items:[
+  ["4.1","assets/db (Madina-1441H, Madina-1405H, IndoPak-15 + manifest.json) পাওয়া — mjio.zip-এ এই ফোল্ডার নেই!","warn"],
+  ["4.2","quran-madina-html লাইব্রেরি ও sura-border আইকন sarayan-এ আনা"],
+  ["4.3","রিডারে “দৃশ্য” সিলেক্টর: টেক্সট (Sarayan) · Madina 1441H · Madina 1405H · IndoPak"],
+  ["4.4","পৃষ্ঠা স্প্রেড (দুই পৃষ্ঠা/একক) ও ফিট-স্কেলিং"],
+  ["4.5","প্রতি লেআউটের পৃষ্ঠা-সংখ্যা ও সূরা→পৃষ্ঠা ম্যাপ যাচাই"],
+  ["4.6","সাইডবার সূরা/জুয/পৃষ্ঠা নেভিগেশন লেআউটের সাথে সংযুক্ত"],
+  ["4.7","?layout= ও #page ডিপ লিংক, লেআউটভিত্তিক শেষ-পড়া সংরক্ষণ"],
+  ["4.8","লেআউট ভিউতেও EN|BN|AR ও অনুবাদ প্যানেল (ঐচ্ছিক ড্রয়ার)"]]},
+ { n:5, t:"নেভিগেশন ও ডিপ লিংক", items:[
+  ["5.1","URL প্যারামিটার: ?sura=&aya=&page=&layout=&riwaya="],
+  ["5.2","UQNS হোমের সার্চ/উদ্ধৃতি থেকে সরাসরি আয়াতে ডিপ লিংক"],
+  ["5.3","শেষ পড়া স্থান সংরক্ষণ ও “চালিয়ে যান” বাটন"],
+  ["5.4","জুয/হিযব/রুকু সাইডবারে (quran-data.js ব্যবহার করে)"],
+  ["5.5","কীবোর্ড তীর ও সোয়াইপ পৃষ্ঠা পরিবর্তন"]]},
+ { n:6, t:"PWA · পারফরম্যান্স · অডিও", items:[
+  ["6.1","sarayan-এর নিজস্ব সার্ভিস ওয়ার্কার (পৃষ্ঠা JSON স্টেল-হোয়াইল-রিভ্যালিডেট)"],
+  ["6.2","অডিও ক্লাউড লিংক ও অফলাইন অডিও পথ যাচাই"],
+  ["6.3","ফন্ট (৪.৩MB) preload/লোড অপ্টিমাইজ"],
+  ["6.4","install.html ও share মেটাডেটায় রিডার যুক্ত"]]},
+ { n:7, t:"QA ও রিলিজ", items:[
+  ["7.1","৬০৪×২ পৃষ্ঠা JSON যাচাই স্ক্রিপ্ট"],
+  ["7.2","মোবাইল ও ডেস্কটপ টেস্ট (EN/BN/AR × সব ভিউ)"],
+  ["7.3","README ও docs/uqns-notes.md আপডেট; sarayan, KFGQPC, অনুবাদ ও quran-reader ক্রেডিট/লাইসেন্স যাচাই","warn"],
+  ["7.4","পুরনো quran-reader রাখা নাকি সরানো — সিদ্ধান্ত","warn"],
+  ["7.5","GitHub Pages ডিপ্লয় ও লাইভ লিংক পরীক্ষা"]]}
+];
+var KEY="uqns.sarayan.tasks.v1", saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function isDone(id,def){ return id in saved ? saved[id] : !!def; }
+function render(){
+  var list=document.getElementById("list"), total=0, done=0, html="";
+  PHASES.forEach(function(p){
+    var d=0; p.items.forEach(function(i){ if(isDone(i[0],i[2]===1)) d++; });
+    total+=p.items.length; done+=d;
+    html+='<details'+(d<p.items.length?' open':'')+'><summary>ফেজ '+p.n+' — '+p.t+'<span class="cnt">'+d+'/'+p.items.length+'</span></summary><ul>';
+    p.items.forEach(function(i){
+      var on=isDone(i[0],i[2]===1);
+      html+='<li class="'+(on?'done':'')+'"><input type="checkbox" data-id="'+i[0]+'"'+(on?' checked':'')+'><span class="id">'+i[0]+'</span><span class="t">'+i[1]+(i[2]==="warn"?'<span class="tag warn">আপনার ইনপুট লাগবে</span>':'')+'</span></li>';
+    });
+    html+='</ul></details>';
+  });
+  list.innerHTML=html;
+  document.getElementById("fill").style.width=(done/total*100)+"%";
+  document.getElementById("meta").textContent=done+" / "+total+" ধাপ সম্পন্ন";
+}
+document.getElementById("list").addEventListener("change",function(e){
+  var id=e.target.getAttribute("data-id"); if(!id) return;
+  saved[id]=e.target.checked; try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(x){}
+  render();
+});
+document.getElementById("reset").addEventListener("click",function(){ saved={}; try{localStorage.removeItem(KEY)}catch(x){} render(); });
+render();
+</script>
+</body>
+</html>

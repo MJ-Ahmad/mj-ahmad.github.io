@@ -1,12 +1,13 @@
 /* UQNS service worker: makes the site installable and lets the shell open offline.
    Bump VERSION whenever a cached file changes, so visitors get the new files. */
-const VERSION = "uqns-v5";
+const VERSION = "uqns-v6";
 const SHELL = [
   "./",
   "index.html",
   "mushaf.html",
   "reader.html",
   "install.html",
+  "tasks.html",
   "manifest.webmanifest",
   "assets/css/styles.css",
   "assets/css/reader.css",
@@ -50,6 +51,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   // The reader is its own app with its own caching; leave its requests alone.
   if (url.pathname.startsWith("/quran-reader/")) return;
+  // Sarayan reader (default Read the Qur'an) is also its own app; large text/audio chunks are not cached here.
+  if (url.pathname.startsWith("/sarayan/")) return;
 
   if (req.mode === "navigate") {
     // Pages: network first so updates show, cached copy when offline.

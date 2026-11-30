@@ -5,7 +5,7 @@
   var cs = document.currentScript || document.querySelector('script[src*="bottom-nav.js"]');
   var ROOT = new URL("../../", cs.src).href, RP = new URL(ROOT).pathname, P = location.pathname;
   var HOME = P === RP || P === RP + "index.html";
-  var BASE = (P.indexOf(RP + "quran-reader/") === 0 || P === RP + "reader.html" || P === RP + "mushaf.html") ? "read" : HOME ? "home" : "";
+  var BASE = (P.indexOf(RP + "sarayan/") === 0 || P.indexOf(RP + "quran-reader/") === 0 || P === RP + "reader.html" || P === RP + "mushaf.html") ? "read" : HOME ? "home" : "";
   var T = {
     en: { bar: { home: "Home", read: "Read", search: "Search", graph: "Graph", menu: "Menu" },
       full: { home: "Home", read: "Read the Qur'an", search: "Search the Qur'an", graph: "Explore Knowledge Graph", menu: "Menu" },
@@ -17,7 +17,7 @@
       full: { home: "الرئيسية", read: "اقرأ القرآن", search: "ابحث في القرآن", graph: "استكشف الرسم المعرفي", menu: "القائمة" },
       menu: ["اقرأ القرآن", "صفحات المصحف", "التصفح", "اكتشف", "البحث والرسم المعرفي", "التفسير", "المصادر", "المجتمع", "التثبيت والمشاركة", "عن المشروع"] }
   };
-  var LINKS = ["quran-reader/", "mushaf.html", "#navigate", "#discover", "#research", "#tafseer", "#resources", "#community", "install.html", "#about"];
+  var LINKS = ["sarayan/", "mushaf.html", "#navigate", "#discover", "#research", "#tafseer", "#resources", "#community", "install.html", "#about"];
   var IC = {
     home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
     read: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>',
@@ -49,7 +49,7 @@
   document.body.appendChild(box);
   var bar = box.querySelector(".uqb"), sheet = box.querySelector(".uqp"), list = box.querySelector(".uql");
   var ico = function (k) { return '<span class="uqi"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg></span>"; };
-  var HREF = { home: "./", read: "quran-reader/", search: "#search", graph: "#research" };
+  var HREF = { home: "./", read: "sarayan/", search: "#search", graph: "#research" };
   bar.innerHTML = KEYS.map(function (k) { return '<a data-k="' + k + '" href="' + esc(new URL(HREF[k], ROOT).href) + '">' + ico(k) + '<span class="uqt"></span></a>'; }).join("") +
     '<button type="button" data-k="menu" aria-expanded="false" aria-controls="uqp">' + ico("menu") + '<span class="uqt"></span></button>';
   function labels() {
