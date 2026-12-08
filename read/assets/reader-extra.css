@@ -1,0 +1,8 @@
+/* Reader extras for read/reader/: Hifz self-test cover. Loaded after assets/css/qreader.css */
+.qr-cover #qrContent:not(.peek) quran-madina-html,
+.qr-cover #qrContent:not(.peek) .mpage .qtext { filter: blur(10px); transition: filter .2s; cursor: pointer; user-select: none; }
+.qr-cover .arow:not(.reveal) .qtext { filter: blur(10px); transition: filter .2s; cursor: pointer; user-select: none; }
+.qr-hifz .qr-bar { box-shadow: 0 1px 0 var(--gold); }
+#btnCover[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+@media (prefers-reduced-motion: reduce) { .qr-cover * { transition: none !important; } }
+@media (max-width: 430px) { .qr-bar { gap: 2px; padding-inline: 4px; } .qr-bar .qr-icon { width: 34px; height: 34px; } .qr-bar .lang-toggle button { padding: 2px 6px; min-width: 0; } .qr-bar .theme-toggle { width: 32px; height: 32px; } }

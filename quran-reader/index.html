@@ -16,12 +16,18 @@
     --page-bg: #fffdf7;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #17181a; --bar: #222326; --ink: #e9e6de; --muted: #a29d92; --line: #3a3b3f;
       --accent: #5cc2ad; --accent-soft: #23403a; --hover: #2c2d31; --shadow: rgba(0, 0, 0, .5);
       --page-bg: #1d1e21;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #17181a; --bar: #222326; --ink: #e9e6de; --muted: #a29d92; --line: #3a3b3f;
+    --accent: #5cc2ad; --accent-soft: #23403a; --hover: #2c2d31; --shadow: rgba(0, 0, 0, .5);
+    --page-bg: #1d1e21; color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -66,10 +72,7 @@
   #spread .slot { display: flex; flex-direction: column; background: var(--page-bg); }
   #spread quran-madina-html { display: block; flex: 1; }
   #spread.single .slot.left { display: none; }
-  .folio {
-    text-align: center; color: var(--muted); font-size: 15px; padding: 4px 0 8px;
-    font-variant-numeric: tabular-nums;
-  }
+  .folio { display: none; } /* the folio is drawn inside the frame by dist/quran-madina-html.js */
   /* Hidden reference page, measured so short pages (1, 2) keep the same height. */
   #ref { position: absolute; visibility: hidden; pointer-events: none; left: -9999px; top: 0; }
   #status { position: absolute; inset: auto 0 12px; text-align: center; color: var(--muted); }
@@ -135,6 +138,7 @@
 <header>
   <a class="brand" href="./">Quran Reader <small>· quran-madina-html</small></a>
   <span class="spacer"></span>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark/light theme" title="Dark / light">◐</button>
   <label><span>Print</span>
     <select id="layout" aria-label="Print layout">
       <option value="1441H">Madina 1441H</option>
@@ -470,6 +474,26 @@
   }
 
   init();
+})();
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme");
+  const KEY = "uqns-theme";
+  const apply = t => {
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === "dark" || saved === "light" ? saved : null);
+  btn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.hasAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = dark ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
 })();
 </script>
 </body>

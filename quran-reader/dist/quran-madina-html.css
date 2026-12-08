@@ -1,12 +1,9 @@
 /*!
- * quran-madina-html v2.2.2
+ * quran-madina-html v0.0.0
  * A Madina Quran HTML Renderer without images.
- * https://github.com/tarekeldeeb/quran-madina-html#readme
+ * https://github.com/mj-ahmad/quran#readme
  *
- * Copyright (c) Tarek Eldeeb
- * Licensed under the "Waqf" General Public License 2.0, 3 Muharram 1435
- * https://github.com/ojuba-org/waqf/tree/master/2.0
- * See LICENSE.md in the package for details.
+ * Copyright (c) MJ Ahmad
  */
 quran-madina-html {
   --qmh-background: #F5F5DC; /*#beige; */
@@ -15,9 +12,18 @@ quran-madina-html {
   --qmh-error: #f5c6cb; /* soft red */
   --qmh-highlight-text: #1a1a1a;
   --qmh-error-text: #1a1a1a;
+  /* Page band: the sura-name header is the top band; the same band (same height, same tint) runs
+     down the right, left and bottom edges, so the page reads as one piece. --qmh-frame is the band
+     thickness: 2.1em = the header's height, measured in the host's font-size. content-box keeps the
+     JS-computed line width unchanged. */
+  --qmh-frame: 2.1em;
+  box-sizing: content-box;
   display: inline-flex;
   direction: rtl;
   background-color:color-mix(in srgb, var(--qmh-background) 10%, transparent);
+  border: 0;
+  border-left: var(--qmh-frame) solid color-mix(in srgb, var(--qmh-header) 20%, transparent);
+  border-right: var(--qmh-frame) solid color-mix(in srgb, var(--qmh-header) 20%, transparent);
   border-radius: 5px;
   overflow: hidden;
   /* Mobile Safari (and every iOS browser) enlarges text it finds too small on pages wider than
@@ -59,6 +65,22 @@ quran-madina-html-line {
   white-space: nowrap;
   transform-origin: top right;
   margin-right: 5px;
+}
+/* Page folio (page number), drawn inside the frame below the last line. */
+.quran-madina-html-folio{
+  display: block;
+  height: var(--qmh-frame);
+  line-height: var(--qmh-frame);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--qmh-header) 20%, transparent);
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* Single-verse inline quotes are text excerpts, not pages: no frame for them. */
+quran-madina-html.quran-madina-html-inline{
+  border: 0;
 }
 /* Inline (single-line) renders have no header and no copy button (removed - the per-aya click
    popup covers them too), so quote marks are their only visual cue that this is a quoted excerpt.

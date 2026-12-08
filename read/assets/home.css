@@ -1,0 +1,88 @@
+/* UQNS Read — home page (read/index.html). Loaded after rd.css; only touches the home layout.
+   Idea: the first thing you see is a real Mushaf spread that opens from the gutter. Everything else stays quiet,
+   with gold used for the Bismillah, links and focus. Images come from quran/img (copied to read/img). */
+
+/* ---------- Hero ---------- */
+.hm-hero { padding: 34px 0 46px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.hm-hero__in { display: grid; gap: 36px; align-items: center; }
+.hm-bism { width: min(300px, 74%); aspect-ratio: 5 / 1; margin: 0 0 18px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, var(--gold-d));
+  -webkit-mask: url("../img/basmalah.png") no-repeat center / contain; mask: url("../img/basmalah.png") no-repeat center / contain; }
+.hm-hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.12; letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800; max-width: 15em; }
+html[lang="ar"] .hm-hero h1 { line-height: 1.45; letter-spacing: 0; }
+.hm-hero .lead { margin: 0 0 24px; max-width: 34em; color: var(--muted); font-size: clamp(15.5px, 2.2vw, 18px); }
+.hm-hero .cta { justify-content: flex-start; }
+.hm-hero .resume { margin: 18px 0 0; max-width: 420px; }
+.facts { list-style: none; margin: 30px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 26px; color: var(--muted); font-size: 14px; }
+.facts b { color: var(--text); font-size: 18px; font-weight: 700; margin-inline-end: 6px; }
+
+.hm-book { position: relative; isolation: isolate; margin: 0; justify-self: center; width: 100%; max-width: 560px; }
+.hm-book::before { content: ""; position: absolute; inset: -16% -10%; z-index: -1; background: radial-gradient(closest-side, var(--glow), transparent); }
+.hm-book__pg { position: relative; border-radius: 5px; line-height: 0;
+  box-shadow: 0 0 0 1px rgba(221, 180, 65, .55), 0 2px 0 #d8d1bc, 0 4px 0 #c4bca3, 0 6px 0 #aaa188, 0 34px 60px -20px rgba(0, 0, 0, .75);
+  animation: bookOpen 1.1s cubic-bezier(.2, .7, .2, 1) 1.7s backwards; }
+.hm-book__pg img { width: 100%; height: auto; border-radius: 5px; }
+.hm-book__pg::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 5px;
+  background: linear-gradient(90deg, transparent 45.5%, rgba(0, 0, 0, .26) 50%, transparent 54.5%); }
+.hm-cap { margin: 18px 0 0; text-align: center; font: 400 clamp(20px, 3.4vw, 26px) / 1.7 var(--quran); color: var(--accent); }
+@keyframes bookOpen { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Ways to read ---------- */
+.modes { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.mode { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); transition: border-color .2s; }
+a.mode:hover { border-color: var(--gold); }
+.mode h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+.mode p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.mode .go { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 700; font-size: 14px; }
+.mode__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; min-width: 0; }
+.mode__pic { position: relative; display: block; overflow: hidden; background: #fff; }
+.mode__pic img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mode--img .mode__pic { height: 168px; border-bottom: 1px solid var(--line); }
+.mode--slim { flex-direction: row; align-items: flex-start; gap: 14px; padding: 18px 20px; }
+.mode .ic { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--glow); color: var(--accent); }
+.mode .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mode--slim .mode__body { padding: 0; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; margin-top: auto; }
+.btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.swatches { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin: 4px 0 2px; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); text-align: center; }
+.swatch .ar { font-size: 30px; line-height: 1.55; }
+.swatch b { font-size: 12.5px; line-height: 1.3; font-weight: 600; }
+
+/* Hifz cover demo: the real feature, shown on a real ayah. Tap to uncover. */
+.cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: pointer; overflow: hidden; min-height: 190px; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: blur(9px); transition: filter .35s; }
+.cover[aria-pressed="true"] img { filter: none; }
+.cover__hint { position: absolute; inset: auto 12px 12px; margin-inline: auto; width: fit-content; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 999px;
+  background: var(--gold); color: var(--on-gold); font: 700 13px/1.2 var(--font); }
+html[lang="bn"] .cover__hint { font-family: var(--font-bn); } html[lang="ar"] .cover__hint { font-family: var(--font-ar); }
+.cover[aria-pressed="true"] .cover__hint { display: none; }
+
+/* ---------- Lessons, browse, study ---------- */
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.more { color: var(--accent); font-weight: 700; font-size: 14px; }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chips--ar .chip { font-family: var(--font-ar); font-size: 18px; min-height: 46px; padding: 0 18px; }
+.sec .chips + .search { margin-top: 18px; }
+.list--2 { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 560px) {
+  .mode--img { flex-direction: row; }
+  .mode--img .mode__pic { flex: 0 0 clamp(150px, 38%, 230px); height: auto; min-height: 200px; border-bottom: 0; border-inline-end: 1px solid var(--line); }
+  .mode--img .mode__pic img { position: absolute; inset: 0; }
+  .mode--hifz { flex-direction: row; }
+  .mode--hifz .cover { flex: 0 0 min(46%, 380px); min-height: 220px; }
+}
+@media (min-width: 720px) {
+  .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode--wide { grid-column: 1 / -1; }
+  .mode__body { padding: 22px 24px 24px; }
+  .mode--slim { padding: 22px 24px; }
+}
+@media (min-width: 860px) {
+  .hm-hero { padding: 72px 0 80px; }
+  .hm-hero__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; }
+  .list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .hm-book__pg { animation: none; } .cover img { transition: none; } }

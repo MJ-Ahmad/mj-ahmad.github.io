@@ -91,13 +91,30 @@
 </head>
 <body>
 
-  <!-- Splash -->
+  <!-- Splash: one Arabic line, identical in EN / BN / AR -->
   <div class="splash" id="splash" aria-hidden="true">
-    <img class="splash-logo" src="assets/logo/logo-color.png" alt="">
-    <h1 class="splash-name" data-i18n="splash.name"></h1>
-    <p class="splash-tagline" data-i18n="splash.tagline"></p>
-    <p class="splash-ayah" data-i18n="splash.ayah"></p>
-    <button class="splash-skip" id="splashSkip" type="button" data-i18n="splash.skip"></button>
+    <div class="splash-ornament">
+      <svg class="splash-star" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="spG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F3DB8B"/><stop offset=".5" stop-color="#DDB441"/><stop offset="1" stop-color="#9C7A1E"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#spG)" stroke-width="1.4">
+          <rect x="40" y="40" width="120" height="120"/>
+          <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/>
+          <circle cx="100" cy="100" r="62" stroke-width=".8" stroke-dasharray="2 5"/>
+          <circle cx="100" cy="100" r="92" stroke-width=".6"/>
+        </g>
+      </svg>
+      <img class="splash-logo" src="assets/logo/logo-color.png" alt="">
+    </div>
+    <p class="splash-ayah" lang="ar" dir="rtl">
+      <span class="sa-line sa-l1"><span class="w" style="--i:0">كلام</span> <span class="w gold" style="--i:1">الله</span> <span class="w" style="--i:2">المنزل</span></span>
+      <span class="sa-line sa-l2"><span class="w" style="--i:3">على</span> <span class="w" style="--i:4">النبي</span> <span class="w" style="--i:5">محمد</span></span>
+      <span class="sa-line sa-l3"><span class="w gold" style="--i:6">صلى الله عليه وسلم</span></span>
+    </p>
+    <div class="splash-rule" aria-hidden="true"><i></i><b></b><i></i></div>
   </div>
 
   <!-- Header -->
@@ -109,7 +126,7 @@
       </a>
       <nav class="primary-nav" aria-label="Primary">
         <a href="sarayan/" data-i18n="nav.read"></a>
-        <a href="mushaf.html" data-i18n="nav.mushaf"></a>
+        <a href="quran-reader/" data-i18n="nav.mushaf"></a>
         <a href="#navigate" data-i18n="nav.navigate"></a>
         <a href="#discover" data-i18n="nav.discover"></a>
         <a href="#research" data-i18n="nav.research"></a>
@@ -389,7 +406,7 @@
         <h2 class="display" data-i18n="s12.headline"></h2>
         <p class="verbs" data-i18n="s12.verbs"></p>
         <div class="actions">
-          <a class="btn btn-primary" href="sarayan/" data-i18n="s12.cta1"></a>
+          <a class="btn btn-primary" href="read/" data-i18n="s12.cta1"></a>
           <a class="btn" href="#search" data-i18n="s12.cta2"></a>
           <a class="btn" href="#research" data-i18n="s12.cta3"></a>
         </div>

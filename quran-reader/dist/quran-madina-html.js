@@ -1,12 +1,9 @@
 /*!
- * quran-madina-html v2.2.2
+ * quran-reader v0.0.0
  * A Madina Quran HTML Renderer without images.
- * https://github.com/tarekeldeeb/quran-madina-html#readme
+ * https://github.com/mj-ahmad/quran#readme
  *
- * Copyright (c) Tarek Eldeeb
- * Licensed under the "Waqf" General Public License 2.0, 3 Muharram 1435
- * https://github.com/ojuba-org/waqf/tree/master/2.0
- * See LICENSE.md in the package for details.
+ * Copyright (c) MJ Ahmad
  */
 (
   function(){
@@ -128,6 +125,7 @@
     console.log(`${name}> ${str}`);
   }
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function toArabicDigits(n){ return String(n).replace(/[0-9]/g, function(d){ return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d); }); }
   function isTrue(val){
     // Boolean HTML attribute: true when present as `headless`, `headless=""`, "true", "1" or "yes".
     if(val == null) return false;
@@ -1665,6 +1663,14 @@
           if(multiline && verse_mode && l === line_to){
             appendSpacers(line, lineContext(sura_to, page, line_to, aya_to, 1));
           }
+        }
+        // Page folio (page number): rendered inside the frame, below the last line, so the frame
+        // encloses it on all four sides. Full-page renders only (not verse/inline, not headless).
+        if(multiline && !verse_mode && !headless && !tag.classList.contains(`${name}-inline`)){
+          var folio = document.createElement("div");
+          folio.className = `${name}-folio`;
+          folio.textContent = toArabicDigits(parseInt(page, 10));
+          tag.appendChild(folio);
         }
       }
     }

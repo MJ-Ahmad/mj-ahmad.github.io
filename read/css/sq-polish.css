@@ -1,0 +1,64 @@
+/* ============================================================
+   لمسات ناعمة لسورة قرآن — لا تغيّر المسافات ولا الأزرار ولا ترتيب الصفحات
+   ============================================================ */
+
+/* ========== زر الوضع والوضع الليلي ========== */
+.sq-theme-btn{position:fixed;left:55px;top:21px;z-index:10000;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+background:transparent;border:0;border-radius:50%;padding:0;cursor:pointer;color:#f4c95d;transition:transform .35s cubic-bezier(.3,1.4,.5,1),background-color .2s}
+.sq-theme-btn:hover{background:rgba(255,255,255,.12);transform:rotate(-18deg) scale(1.08)}
+.sq-theme-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.sq-theme-btn svg{display:block}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+
+/* === الوضع الليلي === */
+.simple-dark-mode{background-color:#0f141b !important;color:#e4e7ec !important}
+.simple-dark-mode *:not(.sqs):not(.sqs *):not(header#header#home):not(section.banner-area.relative#home *):not(header#header#home *):not(a):not(b):not(strong):not(i):not(em):not(span):not(label):not(mark):not(small):not(sub):not(sup):not(u):not(ins):not(del):not(code):not(font):not(samp):not(var){color:#e4e7ec !important;background-color:transparent}
+.simple-dark-mode section.banner-area.relative#home,.simple-dark-mode header#header#home{background-color:inherit !important;color:inherit !important}
+.simple-dark-mode #mobile-nav{background:rgba(12,16,22,.96) !important}
+.simple-dark-mode #header.header-scrolled{background-color:rgba(4,9,30,.9) !important}
+.simple-dark-mode .banner-area .overlay-bg{background-color:rgba(8,11,16,.86) !important}
+.simple-dark-mode a:not(.sqs *){color:#e9c97f !important}
+.simple-dark-mode a:not(.sqs *):hover{color:#f5dca2 !important}
+.simple-dark-mode tr:nth-child(even),.simple-dark-mode .cta-one-area .overlay-bg,.simple-dark-mode .popular-title,.simple-dark-mode .category-title,
+.simple-dark-mode .tagcloud-title,.simple-dark-mode .hadith,.simple-dark-mode .widget-wrap,.simple-dark-mode form.search-form button,
+.simple-dark-mode form.search-form input[type=text],.simple-dark-mode .card-header,.simple-dark-mode .genric-btn.default-border,
+.simple-dark-mode .hadith-blockquote,.simple-dark-mode blockquote,.simple-dark-mode .bg-overlay::after,.simple-dark-mode .hadith-card,.simple-dark-mode .card{background:#171e28 !important}
+.simple-dark-mode .bg-overlay::after,.simple-dark-mode .hadith-card,.simple-dark-mode .card,.simple-dark-mode .widget-wrap{border:1px solid #263142 !important;box-shadow:0 10px 30px -18px rgba(0,0,0,.8) !important}
+.simple-dark-mode .button,.simple-dark-mode table{box-shadow:none !important;border-color:#2c384b !important}
+.simple-dark-mode a.button{background:#171e28 !important;border:1px solid #2c384b !important}
+.simple-dark-mode a.button:hover{border-color:#e9c97f !important}
+.simple-dark-mode hr{border-top:1px solid #263142}
+.simple-dark-mode b:not(.sqs *),.simple-dark-mode strong:not(.sqs *){color:#f1d58f !important}
+.simple-dark-mode label{color:#6fcf9f !important}
+.simple-dark-mode .nav-menu ul li a{background:#171e28 !important;color:#e9c97f !important}
+/* نص الآيات: أبيض دافئ مريح للعين ليلاً */
+.simple-dark-mode [style*="hafs"]{color:#efe7d4 !important}
+.simple-dark-mode img[src*="basmalah"]{filter:invert(1) sepia(.35) brightness(1.05)}
+.simple-dark-mode input,.simple-dark-mode select,.simple-dark-mode textarea{background:#121821 !important;border-color:#2c384b !important;color:#e4e7ec !important}
+
+.simple-dark-mode #floating-message{background:#171e28 !important;border-color:#263142 !important}
+
+/* شريط تقدّم القراءة أعلى الصفحة (صفحات نص القرآن) */
+.sq-progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:10001;pointer-events:none;
+  background:linear-gradient(90deg,#f4c95d,#e8a33d 60%,#c9792b);transform-origin:right center;transform:scaleX(0);transition:transform .08s linear}
+
+/* زر العودة للأعلى: يظهر بعد التمرير، في الجهة اليمنى بعيداً عن أزرار التواصل */
+.sq-top{position:fixed;right:18px;bottom:22px;z-index:9998;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(4,9,30,.82);
+  box-shadow:0 6px 18px -6px rgba(4,9,30,.5);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,background-color .2s}
+.sq-top.on{opacity:1;transform:none;pointer-events:auto}
+.sq-top:hover{background:#04091e}
+.simple-dark-mode .sq-top{background:#e9c97f;color:#0f141b}
+
+/* لون تحديد النص */
+::selection{background:#f7631b;color:#fff}
+
+/* شريط تمرير أنيق ورفيع */
+html{scrollbar-width:thin;scrollbar-color:rgba(4,9,30,.35) transparent}
+.simple-dark-mode{scrollbar-color:rgba(233,201,127,.45) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(4,9,30,.3);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+.simple-dark-mode ::-webkit-scrollbar-thumb{background:rgba(233,201,127,.4);background-clip:padding-box}
+
+@media (prefers-reduced-motion: reduce){.sq-progress,.sq-top{transition:none}}

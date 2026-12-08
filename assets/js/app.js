@@ -115,17 +115,14 @@
     btn.addEventListener('click', function () { apply(btn.getAttribute('data-lang')); });
   });
 
-  /* ---------- Splash: auto-hide after a short moment, or on click/skip ---------- */
+  /* ---------- Splash: shown briefly, then fades out (no skip button) ---------- */
   var splash = document.getElementById('splash');
   function hideSplash() {
     if (!splash || splash.classList.contains('hide')) return;
     splash.classList.add('hide');
     splash.setAttribute('aria-hidden', 'true');
   }
-  var skip = document.getElementById('splashSkip');
-  if (skip) skip.addEventListener('click', hideSplash);
-  if (splash) splash.addEventListener('click', hideSplash);
-  setTimeout(hideSplash, 3000);
+  setTimeout(hideSplash, 4200);
 
   /* ---------- Initial state ---------- */
   // Theme: saved explicit choice, else the device's light/dark preference, else dark

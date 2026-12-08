@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reader · UQNS Read</title>
+  <meta name="description" content="Read the Qur'an by surah, juz, page, ruku, manzil, hizb or ayah — Madinah Mushaf and IndoPak Hifz scripts, meaning, tajweed and audio.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null; try { t = localStorage.getItem('uqns.theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/qreader.css">
+  <link rel="stylesheet" href="read/assets/reader-extra.css">
+</head>
+<body data-title-key="reader.title" class="qr-body">
+
+  <header class="qr-bar">
+    <a class="qr-icon" href="read/" aria-label="Home" data-rt-aria="home">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <button class="qr-title" id="qrTitle" type="button" aria-haspopup="dialog">
+      <span class="qr-title-main" id="qrTitleMain"></span>
+      <span class="qr-title-sub" id="qrTitleSub"></span>
+    </button>
+    <button class="qr-icon" id="btnIndex" type="button" data-rt-aria="index">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <button class="qr-icon" id="btnCover" type="button" hidden aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button class="qr-icon" id="btnSettings" type="button" data-rt-aria="settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    </button>
+    <button type="button" class="theme-toggle" id="themeToggle" data-i18n-attr="aria-label:theme.label">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <div class="lang-toggle" role="group" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="bn">BN</button>
+      <button type="button" data-lang="ar">AR</button>
+    </div>
+  </header>
+
+  <div class="qr-modes" id="qrModes" role="tablist"></div>
+
+  <main class="qr-main" id="qrMain" aria-live="polite">
+    <div class="qr-status" id="qrStatus" hidden></div>
+    <div id="qrTajLegend" class="qr-legend" hidden></div>
+    <div id="qrContent"></div>
+    <nav class="qr-pager" id="qrPager">
+      <button type="button" id="pgNext" class="btn"></button>
+      <input type="range" id="pgSlider" min="1" max="604" value="1" aria-label="Page">
+      <button type="button" id="pgPrev" class="btn"></button>
+    </nav>
+  </main>
+
+  <!-- Ayah card: meaning + audio controls -->
+  <aside class="qr-ayahbar" id="ayahBar" hidden>
+    <div class="ab-top">
+      <strong id="abRef"></strong>
+      <span class="ab-name" id="abName"></span>
+      <button type="button" class="qr-icon sm" id="abClose" data-rt-aria="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="ab-tr" id="abTr" hidden></p>
+    <div class="ab-ctl">
+      <button type="button" class="qr-icon" id="abPrev" data-rt-aria="prev"><svg viewBox="0 0 24 24"><path d="M19 5v14M17 12L7 5v14z"/></svg></button>
+      <button type="button" class="qr-play" id="abPlay" data-rt-aria="play"><svg viewBox="0 0 24 24"><path id="abPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" class="qr-icon" id="abNext" data-rt-aria="next"><svg viewBox="0 0 24 24"><path d="M5 5v14M7 12l10-7v14z"/></svg></button>
+      <button type="button" class="qr-icon" id="abMark" data-rt-aria="bookmark"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>
+      <button type="button" class="qr-icon" id="abCopy" data-rt-aria="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- Bottom sheets -->
+  <div class="qr-backdrop" id="qrBackdrop" hidden></div>
+  <section class="qr-sheet" id="sheetIndex" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-grab"></div>
+    <div class="idx-tabs" id="idxTabs" role="tablist"></div>
+    <div class="idx-tools" id="idxTools"></div>
+    <div class="idx-body" id="idxBody"></div>
+  </section>
+  <section class="qr-sheet" id="sheetSettings" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-grab"></div>
+    <div class="set-body" id="setBody"></div>
+  </section>
+
+  <div class="qr-toast" id="qrToast" role="status" hidden></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="data/quran-data.js"></script>
+  <script src="data/reciters.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/qreader.js"></script>
+</body>
+</html>

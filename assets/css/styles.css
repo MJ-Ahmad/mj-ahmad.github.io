@@ -261,27 +261,42 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 }
 .lang-toggle button[aria-pressed="true"], .lang-toggle button.active { background: var(--gold); color: var(--on-gold); }
 
-/* Splash */
+/* Splash — a single ornamented Arabic line, the same in every language */
 .splash {
   position: fixed; inset: 0; z-index: 100;
-  background: var(--bg);
+  background: radial-gradient(ellipse at 50% 38%, rgba(221,180,65,.14), transparent 62%), var(--bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: var(--s3); padding: var(--s4); text-align: center;
-  transition: opacity .8s ease, visibility .8s;
-  animation: splash-in 1.2s ease both;
+  gap: var(--s4); padding: var(--s4); text-align: center;
+  transition: opacity .9s ease, visibility .9s;
+  animation: splash-in 1s ease both;
 }
 .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-.splash-logo { width: 96px; height: 96px; animation: glow 2.4s ease-in-out infinite alternate; }
-.splash-name { color: var(--accent); font-size: 22px; }
-.splash-tagline { color: var(--muted); letter-spacing: .04em; }
-.splash-ayah { color: var(--text); max-width: 46ch; font-size: 17px; margin-top: var(--s2); opacity: 0; animation: fade-in 1.6s ease .9s forwards; }
-.splash-skip {
-  margin-top: var(--s4); background: transparent; border: 1px solid var(--line);
-  border-radius: 999px; padding: var(--s1) var(--s3); color: var(--muted); cursor: pointer; min-height: 36px;
+.splash-ornament { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.splash-star { position: absolute; inset: 0; width: 100%; height: 100%; animation: star-spin 40s linear infinite; }
+.splash-logo { width: 84px; height: 84px; position: relative; animation: glow 2.4s ease-in-out infinite alternate; }
+.splash-ayah {
+  margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: "Amiri", "QPC Hafs", "Noto Naskh Arabic", serif; line-height: 1.7;
+  color: var(--text); text-shadow: 0 0 24px rgba(221,180,65,.25);
 }
+.sa-line { display: block; white-space: nowrap; }
+.sa-l1 { font-size: clamp(30px, 8.4vw, 54px); font-weight: 700; }
+.sa-l2 { font-size: clamp(24px, 6.4vw, 40px); }
+.sa-l3 { font-size: clamp(20px, 5vw, 30px); }
+.splash-ayah .w { display: inline-block; opacity: 0; transform: translateY(10px) scale(.96); filter: blur(5px);
+  animation: word-in .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(.5s + var(--i) * .28s); }
+.splash-ayah .gold { background: linear-gradient(180deg, #F6E3A0, #DDB441 55%, #A8841F); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+:root[data-theme="light"] .splash-ayah .gold { background: linear-gradient(180deg, #B8921F, #7A5C0E); -webkit-background-clip: text; background-clip: text; }
+.splash-rule { display: flex; align-items: center; gap: 12px; opacity: 0; animation: fade-in 1.2s ease 2.2s forwards; }
+.splash-rule i { display: block; width: clamp(48px, 16vw, 110px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.splash-rule i:last-child { transform: scaleX(-1); }
+.splash-rule b { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 14px var(--gold); }
 @keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-in { to { opacity: 1; } }
+@keyframes word-in { to { opacity: 1; transform: none; filter: none; } }
+@keyframes star-spin { to { transform: rotate(360deg); } }
 @keyframes glow { from { filter: drop-shadow(0 0 0 rgba(221,180,65,0)); } to { filter: drop-shadow(0 0 22px rgba(221,180,65,.45)); } }
+@media (prefers-reduced-motion: reduce) { .splash-ayah .w { opacity: 1; transform: none; filter: none; } .splash-rule { opacity: 1; } }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: var(--s6) 0; background: var(--bg); }
