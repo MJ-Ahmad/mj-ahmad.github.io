@@ -1,0 +1,43 @@
+লগ: /root/kalamullah/uqns-studio/logs/run-20261209-072242.log
+
+═══ setup ═══
+✓ python3, ffmpeg, ffprobe, playwright, pillow
+✓ Chromium চালু
+✓ assets/fonts/madina-qmh.woff2
+✓ assets/fonts/indopak-qmh.woff2
+✓ assets/brand/logo-color.png
+
+═══ audio ═══
+
+→ Mishary Rashid Alafasy (alafasy)
+   ✓ 2:14 · download · 23.71s
+
+→ Mahmoud Khalil Al-Husary (husary)
+   ✓ 2:14 · download · 31.96s
+
+→ Mohamed Siddiq Al-Minshawi (minshawy)
+   ✓ 2:14 · download · 26.52s
+
+→ Abdul Basit Abdus Samad (abdulbasit)
+   ✓ 2:14 · download · 21.74s
+
+→ Abdur-Rahman As-Sudais (sudais)
+   ✓ 2:14 · download · 15.86s
+
+মোট manifest: 5 সফল / 5 · ব্যর্থ এই রানে: 0
+
+═══ cards ═══
+  শ্রেণী ফন্ট লোড: QMH Madina, QMH IndoPak, UQNS Sans
+  ✓ output/cards/card_002-014_landscape.png
+  ✓ output/cards/card_002-014_square.png
+  ✓ output/cards/card_002-014_story.png
+
+═══ ayah-video ═══
+  ✓ output/videos/ayah_002-014_group5_landscape.mp4  (1920px)
+  ✓ output/videos/ayah_002-014_group5_square.mp4  (1080px)
+  ✓ output/videos/ayah_002-014_group5_story.mp4  (1080px)
+
+═══ report ═══
+[ok] রিপোর্ট: output/REPORT.md — 10/11 স্বয়ংক্রিয় পরীক্ষা পাস
+
+✓ সম্পন্ন · কার্ড: output/cards/ · ভিডিও: output/videos/ · রিপোর্ট: output/REPORT.md

@@ -1,0 +1,9 @@
+
+═══ index ═══
+  ✓ উৎস পাওয়া গেছে: quran-reader/assets/db/v2/madina-qmh.woff2
+  ✓ উৎস পাওয়া গেছে: quran-reader/assets/db/v2/indopak-qmh.woff2
+  ⚠ উৎস নেই: assets/logo/logo-white.png
+[ok] ইনডেক্স: 114 সূরা · 6236 আয়াত (মদিনা) → data/quran_index.json
+[warn] 2টি অসঙ্গতি পাওয়া গেছে → data/index_report.json
+   - {'sura': 1, 'madina': 7, 'indopak': 6, 'note': 'আয়াত সংখ্যা মেলেনি — ডেটাবেস যাচাই করুন'}
+   - {'sura': 1, 'script': 'indopak', 'note': 'আয়াত নম্বর ধারাবাহিক নয়'}

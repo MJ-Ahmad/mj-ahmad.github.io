@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "qari": "abdulbasit",
+      "sura": 2,
+      "ayah": 14,
+      "file": "audio/abdulbasit/002014.mp3",
+      "url": "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/002014.mp3",
+      "source": "download",
+      "status": "ok",
+      "error": null,
+      "duration_sec": 21.739,
+      "sha256": "faec574b77670937c678ce20cad51a0ed78c316bf1266027d599e2ba2a48c809"
+    },
+    {
+      "qari": "alafasy",
+      "sura": 2,
+      "ayah": 14,
+      "file": "audio/alafasy/002014.mp3",
+      "url": "https://everyayah.com/data/Alafasy_128kbps/002014.mp3",
+      "source": "download",
+      "status": "ok",
+      "error": null,
+      "duration_sec": 23.709,
+      "sha256": "73f1630f0f843e2623fcf0fb9a7d1ee841187ff71541b5fe68fdd9a0d111c2d3"
+    },
+    {
+      "qari": "husary",
+      "sura": 2,
+      "ayah": 14,
+      "file": "audio/husary/002014.mp3",
+      "url": "https://everyayah.com/data/Husary_128kbps/002014.mp3",
+      "source": "download",
+      "status": "ok",
+      "error": null,
+      "duration_sec": 31.956,
+      "sha256": "130110e93f357fe0c8d3378d0359ed886db1c5aaf166ef18f241ccb3269d5a4d"
+    },
+    {
+      "qari": "minshawy",
+      "sura": 2,
+      "ayah": 14,
+      "file": "audio/minshawy/002014.mp3",
+      "url": "https://everyayah.com/data/Minshawy_Murattal_128kbps/002014.mp3",
+      "source": "download",
+      "status": "ok",
+      "error": null,
+      "duration_sec": 26.522,
+      "sha256": "07318766da93b8e9fe20dd1eec073cbfcff365fddd3e1d8d0e81b9d99c6473d0"
+    },
+    {
+      "qari": "sudais",
+      "sura": 2,
+      "ayah": 14,
+      "file": "audio/sudais/002014.mp3",
+      "url": "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/002014.mp3",
+      "source": "download",
+      "status": "ok",
+      "error": null,
+      "duration_sec": 15.856,
+      "sha256": "5e4b2cf5455607c3ca229c3da3d5d1822669874bd5dd18e3328889509fc92e0e"
+    }
+  ],
+  "generated_at": "2026-12-09 07:22:58"
+}

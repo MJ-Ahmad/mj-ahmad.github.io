@@ -1,0 +1,3 @@
+
+═══ setup ═══
+✗ Playwright নেই: pip install playwright && python3 -m playwright install chromium

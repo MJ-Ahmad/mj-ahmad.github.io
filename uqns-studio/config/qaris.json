@@ -1,0 +1,13 @@
+{
+  "base_url": "https://everyayah.com/data/",
+  "default_group": ["alafasy", "husary", "minshawy", "abdulbasit", "sudais"],
+  "qaris": [
+    {"id": "alafasy",    "name_en": "Mishary Rashid Alafasy",     "folder": "Alafasy_128kbps"},
+    {"id": "husary",     "name_en": "Mahmoud Khalil Al-Husary",   "folder": "Husary_128kbps"},
+    {"id": "minshawy",   "name_en": "Mohamed Siddiq Al-Minshawi", "folder": "Minshawy_Murattal_128kbps"},
+    {"id": "abdulbasit", "name_en": "Abdul Basit Abdus Samad",    "folder": "Abdul_Basit_Murattal_192kbps"},
+    {"id": "sudais",     "name_en": "Abdur-Rahman As-Sudais",     "folder": "Abdurrahmaan_As-Sudais_192kbps"},
+    {"id": "shuraim",    "name_en": "Saud Ash-Shuraim",           "folder": "Saood_ash-Shuraym_128kbps"},
+    {"id": "muaiqly",    "name_en": "Maher Al-Muaiqly",           "folder": "Maher_AlMuaiqly_128kbps"}
+  ]
+}

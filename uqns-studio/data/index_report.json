@@ -1,0 +1,16 @@
+{
+  "total_ayahs_madina": 6236,
+  "problems": [
+    {
+      "sura": 1,
+      "madina": 7,
+      "indopak": 6,
+      "note": "আয়াত সংখ্যা মেলেনি — ডেটাবেস যাচাই করুন"
+    },
+    {
+      "sura": 1,
+      "script": "indopak",
+      "note": "আয়াত নম্বর ধারাবাহিক নয়"
+    }
+  ]
+}

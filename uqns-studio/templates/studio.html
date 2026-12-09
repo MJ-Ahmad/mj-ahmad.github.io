@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UQNS Studio</title>
+<style>
+@font-face{font-family:"QMH Madina";src:url("../assets/fonts/madina-qmh.woff2") format("woff2");font-display:block}
+@font-face{font-family:"QMH IndoPak";src:url("../assets/fonts/indopak-qmh.woff2") format("woff2");font-display:block}
+@font-face{font-family:"UQNS Sans";src:url("../assets/fonts/Poppins-Regular.ttf");font-weight:400}
+@font-face{font-family:"UQNS Sans";src:url("../assets/fonts/Poppins-Medium.ttf");font-weight:500}
+@font-face{font-family:"UQNS Sans";src:url("../assets/fonts/Poppins-Bold.ttf");font-weight:700}
+:root{--bg:#000;--surface:#141414;--text:#F5F5F5;--muted:#B8B8B8;--faint:#6B6B6B;--gold:#DDB441}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;color:var(--text);font-family:"UQNS Sans",sans-serif;
+  background:radial-gradient(ellipse 80% 70% at 50% 42%,#171717 0%,#000 72%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.frame{position:absolute;inset:28px;border:1px solid rgba(221,180,65,.22);border-radius:18px;pointer-events:none}
+.brandbar{position:absolute;left:64px;right:64px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.brandbar img{height:58px;width:auto}
+.brandbar .tag{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brandbar .tag b{color:var(--gold);font-weight:500}
+.ayahlabel{position:absolute;left:0;right:0;text-align:center;color:var(--gold);font-weight:500;letter-spacing:.08em}
+.scripts{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.madina{font-family:"QMH Madina",serif;color:var(--text);direction:rtl;text-align:center;line-height:1.9;word-spacing:.06em;margin:0}
+.indopak{font-family:"QMH IndoPak",serif;color:var(--muted);direction:rtl;text-align:center;line-height:1.9;margin:0}
+.divider{width:180px;height:2px;background:var(--gold);margin:18px auto;opacity:.9}
+.lt{position:absolute;left:72px;bottom:120px;display:flex;gap:18px;align-items:stretch}
+.lt .bar{width:4px;background:var(--gold);border-radius:2px}
+.lt .k{font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lt .v{font-size:34px;font-weight:500;color:var(--text);margin-top:6px}
+.footer{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--muted);letter-spacing:.04em}
+.footer .url{color:var(--gold);font-weight:500}
+/* page mode */
+.pagehead{position:absolute;left:64px;right:64px;top:118px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:20px;letter-spacing:.06em}
+.pagehead .sura{font-family:"QMH Madina",serif;font-size:34px;color:var(--gold);direction:rtl}
+.mpage{position:absolute;left:150px;right:150px;top:190px;bottom:150px;display:flex;flex-direction:column;justify-content:space-evenly;direction:rtl}
+.mpage .ln{display:flex;justify-content:center;align-items:center;white-space:nowrap;line-height:1.3}
+.mpage .ln span{font-family:"QMH Madina",serif;color:#8d8d8d;display:inline-block}
+.mpage .ln span.hl{color:var(--gold)}
+.mpage .ln span.hd{color:var(--gold)}
+.mpage .ln.hdr{color:var(--gold)}
+/* intro / end */
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center img{height:150px;width:auto;margin-bottom:34px}
+.title-ar{font-family:"QMH Madina",serif;color:var(--gold);font-size:76px;direction:rtl;margin:8px 0}
+.title-en{font-size:46px;font-weight:500;letter-spacing:.02em}
+.kicker{font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pillars{display:flex;gap:34px;margin-top:26px;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pillars span{color:var(--text)}
+.pillars span::before{content:"◆";color:var(--gold);margin-right:14px;font-size:14px;vertical-align:middle}
+.bigurl{font-size:72px;color:var(--gold);font-weight:700;margin-top:18px;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div class="frame"></div>
+  <div id="brandbar" class="brandbar"></div>
+  <div id="content"></div>
+  <div id="footer" class="footer"></div>
+</div>
+<script>
+const W_ASSET = "../assets/brand/";
+const BRAND = {name:"UQNS", full:"Universal Qur'an Navigation System", url:"mj-ahmad.github.io"};
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function brandbar(showTag=true){
+  const b=document.getElementById("brandbar"); b.innerHTML="";
+  const img=el("img"); img.src=W_ASSET+"logo-color.png"; b.appendChild(img);
+  if(showTag) b.appendChild(el("div","tag",'<b>'+BRAND.name+'</b> · '+BRAND.full));
+}
+function footer(url=true){
+  const f=document.getElementById("footer"); f.innerHTML="";
+  f.appendChild(el("span","", "Read · Navigate · Research"));
+  if(url) f.appendChild(el("span","url", BRAND.url));
+}
+
+// পাঠ্যের প্যারাগ্রাফ: উচ্চতার মধ্যে ফিট হওয়া পর্যন্ত ফন্ট ছোট হবে
+function fitParagraph(node, maxW, maxH, maxS, minS){
+  node.style.width=maxW+"px"; node.style.fontSize=maxS+"px";
+  let s=maxS;
+  while(node.scrollHeight>maxH && s>minS){ s-=2; node.style.fontSize=s+"px"; }
+  return s;
+}
+// একক লাইন: প্রস্থের মধ্যে ফিট; সব লাইন একই ফন্ট সাইজ পাবে
+function fitLines(nodes, maxW, maxH, maxS, minS){
+  let s=maxS;
+  const apply=v=>nodes.forEach(n=>n.style.fontSize=v+"px");
+  apply(s);
+  const tooWide=()=>nodes.some(n=>n.firstChild.getBoundingClientRect().width>maxW);
+  const tooTall=()=>{const r=nodes.reduce((a,n)=>a+n.getBoundingClientRect().height,0); return r>maxH;};
+  while(s>minS && (tooWide()||tooTall())){ s-=2; apply(s); }
+  return s;
+}
+
+function renderAyah(d){
+  brandbar(true); footer(true);
+  const c=document.getElementById("content"); c.innerHTML="";
+  const top=d.top_pad||170, bottom=d.bottom_pad||190;
+  const W=d.w, H=d.h;
+  const usableW=W-2*120;
+  // সুরা ও আয়াতের লেবেল
+  const lab=el("div","ayahlabel", esc(d.surah_en)+" &nbsp;·&nbsp; "+esc(d.ayah_label));
+  lab.style.top=(top-70)+"px"; lab.style.fontSize=(Math.round(H*0.028))+"px"; c.appendChild(lab);
+  // স্ক্রিপ্ট ব্লক
+  const blockH=H-top-bottom;
+  const wrap=el("div","scripts"); wrap.style.top=top+"px"; wrap.style.height=blockH+"px"; c.appendChild(wrap);
+  const mad=el("p","madina", esc(d.madina)); wrap.appendChild(mad);
+  let madH=blockH; 
+  if(d.show_indopak){
+    wrap.appendChild(el("div","divider"));
+    const ind=el("p","indopak", esc(d.indopak)); wrap.appendChild(ind);
+    // দুটি ব্লকের মোট উচ্চতা ফিট হবে
+    const share=0.5;
+    fitParagraph(mad, usableW, blockH*share, Math.round(H*0.075), 22);
+    fitParagraph(ind, usableW, blockH*(1-share)-40, Math.round(H*0.058), 20);
+  } else {
+    fitParagraph(mad, usableW, blockH, Math.round(H*0.11), 22);
+  }
+  if(d.reciter){
+    const lt=el("div","lt");
+    lt.style.bottom=(bottom-70)+"px";
+    lt.innerHTML='<div class="bar"></div><div><div class="k">Recited by</div><div class="v">'+esc(d.reciter)+'</div></div>';
+    c.appendChild(lt);
+  }
+}
+
+function renderPage(d){
+  brandbar(false); footer(true);
+  const c=document.getElementById("content"); c.innerHTML="";
+  const head=el("div","pagehead");
+  head.innerHTML='<span class="sura">'+esc(d.surah_ar)+'</span><span>'+esc(d.surah_en)+' &nbsp;·&nbsp; '+esc(d.ayah_label)+'</span><span>Page '+d.page+'</span>';
+  head.style.top=(d.head_top||140)+"px"; c.appendChild(head);
+  const box=el("div","mpage"); box.style.top=(d.body_top||200)+"px"; box.style.bottom=(d.body_bottom||170)+"px";
+  box.style.left=(d.body_left||150)+"px"; box.style.right=(d.body_left||150)+"px";
+  c.appendChild(box);
+  const nodes=[];
+  d.lines.forEach(line=>{
+    const row=el("div", "ln"+(line.header?" hdr":""));
+    const inner=el("span","","");
+    line.words.forEach((w,i)=>{
+      const s=el("span", (w.hl?"hl":"")+(w.header?" hd":""), esc(w.t));
+      if(i<line.words.length-1) s.style.marginLeft="0.18em";
+      inner.appendChild(s);
+    });
+    row.appendChild(inner); box.appendChild(row); nodes.push(row);
+  });
+  const boxH=box.getBoundingClientRect().height, boxW=box.getBoundingClientRect().width;
+  fitLines(nodes, boxW, boxH, Math.round(d.h*0.075), 18);
+  // লাইনগুলো ফন্ট ছোট হলে ফাঁকা থাকবে, তাই space-evenly ঠিক থাকে
+  if(d.reciter){
+    const lt=el("div","lt"); lt.style.bottom="120px";
+    lt.innerHTML='<div class="bar"></div><div><div class="k">Recited by</div><div class="v">'+esc(d.reciter)+'</div></div>';
+    c.appendChild(lt);
+  }
+}
+
+function renderIntro(d){
+  brandbar(false); footer(false);
+  const c=document.getElementById("content"); c.innerHTML="";
+  const box=el("div","center");
+  box.innerHTML='<img src="'+W_ASSET+'logo-color.png">'+
+    '<div class="kicker">'+esc(d.kicker||"Qur\u2019an \u00b7 Recitation")+'</div>'+
+    (d.surah_ar?'<div class="title-ar">'+esc(d.surah_ar)+'</div>':'')+
+    '<div class="title-en">'+esc(d.title)+'</div>'+
+    (d.reciter?'<div class="kicker" style="margin-top:26px">Recited by</div><div class="title-en" style="font-size:38px;color:var(--gold)">'+esc(d.reciter)+'</div>':'');
+  c.appendChild(box);
+}
+
+function renderEnd(d){
+  brandbar(false); 
+  const f=document.getElementById("footer"); f.innerHTML="";
+  const c=document.getElementById("content"); c.innerHTML="";
+  const box=el("div","center");
+  box.innerHTML='<img src="'+W_ASSET+'logo-color.png">'+
+    '<div class="title-en">'+esc(BRAND.full)+'</div>'+
+    '<div class="pillars"><span>Read</span><span>Navigate</span><span>Research</span></div>'+
+    '<div class="kicker" style="margin-top:44px">Explore the Qur\u2019an</div>'+
+    '<div class="bigurl">'+esc(BRAND.url)+'</div>';
+  c.appendChild(box);
+}
+
+function render(d){
+  const st=document.getElementById("stage");
+  st.style.width=d.w+"px"; st.style.height=d.h+"px";
+  document.body.style.width=d.w+"px"; document.body.style.height=d.h+"px";
+  const scale=Math.min(d.w/1920, d.h/1080);
+  document.documentElement.style.setProperty("--scale", scale);
+  if(d.mode==="ayah") renderAyah(d);
+  else if(d.mode==="page") renderPage(d);
+  else if(d.mode==="intro") renderIntro(d);
+  else if(d.mode==="end") renderEnd(d);
+  return true;
+}
+</script>
+</body>
+</html>
